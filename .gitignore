@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Windows/WSL artifacts
+*Zone.Identifier
+*:Zone.Identifier
+
+# Sandbox device-file artifacts (char devices, not real files)
+.bash_profile
+.bashrc
+.gitconfig
+.gitmodules
+.idea
+.mcp.json
+.profile
+.ripgreprc
+.vscode
+.zprofile
+.zshrc
+
+# Data (licensed Bloomberg exports / locally fetched datasets)
+data/
+
+# IDE
+.claude/

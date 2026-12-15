@@ -1,0 +1,53 @@
+/home/chris/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/claude-1000/matplotlib-bglnyy5g because there was an issue with the default path (/home/chris/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+main dataset: 1305 trading days (2013-01-01 .. 2018-01-01)
+2023 dataset: 91 trading days (2023-05-01 .. 2023-09-04)
+
+=== horizon 1d  threshold 0.00211 ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1781071175.714302      22 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (100)
+train 1036 / test 259 / oos23 81
+  seed 42 done in 181s
+  seed 43 done in 183s
+  seed 44 done in 178s
+
+=== horizon 3d  threshold 0.00390 ===
+train 1034 / test 259 / oos23 79
+  seed 42 done in 172s
+  seed 43 done in 170s
+  seed 44 done in 169s
+
+=== horizon 5d  threshold 0.00540 ===
+train 1032 / test 259 / oos23 77
+  seed 42 done in 169s
+  seed 43 done in 169s
+  seed 44 done in 169s
+
+================ SUMMARY (cf. paper Table 20) ================
+
+horizon 1 day(s) ahead   (paper hybrid: 73.09%)
+  ME     LSTM     acc  54.55% (+/- 3.92)   trades   93.3/259
+  TI     LSTM     acc  47.14% (+/- 2.28)   trades  171.1/259
+  ME_TI  LSTM     acc  49.90% (+/- 4.83)   trades   76.7/259
+  Hybrid[prob ]  acc  49.96% (+/- 6.93)   trades   61.0   |   oos23  45.45% trades  17.7
+  Hybrid[me   ]  acc  53.36% (+/- 4.23)   trades   61.0   |   oos23  43.42% trades  17.7
+  Hybrid[ti   ]  acc  46.83% (+/- 8.12)   trades   61.0   |   oos23  55.54% trades  17.7
+  Hybrid[agree]  acc  49.49% (+/- 8.45)   trades   33.8   |   oos23  44.30% trades  10.0
+
+horizon 3 day(s) ahead   (paper hybrid: 68.31%)
+  ME     LSTM     acc  57.55% (+/- 5.67)   trades  158.8/259
+  TI     LSTM     acc  53.15% (+/- 3.06)   trades  224.9/259
+  ME_TI  LSTM     acc  49.91% (+/- 9.55)   trades   92.2/259
+  Hybrid[prob ]  acc  57.61% (+/- 6.64)   trades  139.9   |   oos23  43.16% trades  24.2
+  Hybrid[me   ]  acc  58.35% (+/- 5.25)   trades  139.9   |   oos23  42.36% trades  24.2
+  Hybrid[ti   ]  acc  56.41% (+/- 6.98)   trades  139.9   |   oos23  48.38% trades  24.2
+  Hybrid[agree]  acc  60.53% (+/- 7.72)   trades  108.1   |   oos23  43.88% trades  18.3
+
+horizon 5 day(s) ahead   (paper hybrid: 79.42%)
+  ME     LSTM     acc  63.77% (+/- 4.06)   trades  177.1/259
+  TI     LSTM     acc  45.90% (+/- 4.10)   trades  198.7/259
+  ME_TI  LSTM     acc  52.22% (+/- 8.96)   trades  103.3/259
+  Hybrid[prob ]  acc  55.72% (+/- 6.92)   trades  138.9   |   oos23  51.53% trades  34.3
+  Hybrid[me   ]  acc  60.84% (+/- 4.16)   trades  138.9   |   oos23  51.54% trades  34.3
+  Hybrid[ti   ]  acc  46.03% (+/- 5.90)   trades  138.9   |   oos23  56.60% trades  34.3
+  Hybrid[agree]  acc  66.18% (+/-15.21)   trades   39.3   |   oos23  55.40% trades  25.0
